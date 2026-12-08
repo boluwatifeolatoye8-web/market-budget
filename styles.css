@@ -28,7 +28,7 @@
 .auth-intro h1 span{background:linear-gradient(90deg,#a5b4fc,#c4b5fd,#e9d5ff);background-clip:text;-webkit-background-clip:text;color:transparent}
 .auth-intro p{margin:0;color:#c9cce4;font-size:15px}
 .auth-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1020px;width:100%;margin:0 auto;min-height:430px}
-.auth-card{position:relative;min-width:0;padding:clamp(23px,3.2vw,38px);border:1px solid rgba(255,255,255,.2);border-radius:25px;background:rgba(255,255,255,.95);color:#151a3b;box-shadow:0 25px 80px rgba(3,7,30,.35);backdrop-filter:blur(18px);transition:transform .72s cubic-bezier(.2,.8,.2,1),box-shadow .4s,opacity .45s}
+.auth-card{position:relative;min-width:0;padding:clamp(23px,3.2vw,38px);border:1px solid rgba(255,255,255,.2);border-radius:25px;background:rgba(255,255,255,.95);color:#151a3b;box-shadow:0 25px 80px rgba(3,7,30,.35);backdrop-filter:blur(18px);transition:left .72s cubic-bezier(.2,.8,.2,1),transform .72s cubic-bezier(.2,.8,.2,1),box-shadow .4s,opacity .45s}
 .auth-card-heading{margin-bottom:23px}.auth-step{font-size:10px;font-weight:800;letter-spacing:1.6px;color:#6554ce}
 .auth-card h2{font:800 clamp(25px,2.5vw,32px)/1.15 Manrope,sans-serif;letter-spacing:-1.1px;margin:10px 0 7px;color:#151a3b}
 .auth-card-heading p{font-size:13px;color:#747b99;margin:0}
