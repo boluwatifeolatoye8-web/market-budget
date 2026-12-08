@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a3d"><title>Dashboard — MarketBudget</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page" onload="refresh()">
+<header class="site-header">
+<a class="brand" href="index.html" aria-label="MarketBudget home"><span class="brand-mark">₦</span>Market<span>Budget</span></a>
+<nav class="header-links" aria-label="Main navigation"><a href="index.html">Account</a><a href="#shopping-list">My list</a><a class="header-action" href="index.html">Account</a></nav><fieldset class="theme-switcher" aria-label="Choose color theme"><legend>Theme</legend>
+<input type="radio" name="mb-theme" id="theme-clear" value="clear"><label for="theme-clear"><span class="theme-dot"></span>Clear Blue</label>
+<input type="radio" name="mb-theme" id="theme-midnight" value="midnight" checked><label for="theme-midnight"><span class="theme-dot"></span>Midnight Lime</label>
+<input type="radio" name="mb-theme" id="theme-forest" value="forest"><label for="theme-forest"><span class="theme-dot"></span>Forest Green</label>
+<input type="radio" name="mb-theme" id="theme-mocha" value="mocha"><label for="theme-mocha"><span class="theme-dot"></span>Warm Mocha</label>
+</fieldset>
+</header>
+<main class="dashboard-wrap">
+<section class="market-hero"><div class="dashboard-heading"><div><span class="eyebrow">Your shopping dashboard</span><h1>Plan smart. Shop better.</h1><p>Keep your market spending clear and your list ready.</p></div><div class="today-pill">✦ Your budget companion</div></div></section>
+<section class="budget-banner" aria-label="Set your budget"><div class="budget-copy"><small>Shopping budget</small><h2 id="display">₦0.00</h2><p>Set your spending limit before you shop.</p></div><div class="budget-form"><input type="number" id="setBudget" min="0" step="any" placeholder="Enter budget" aria-label="Enter shopping budget"><button type="button" onclick="setBudgetBtn()">Set budget</button></div></section>
+<section class="summary-grid" aria-label="Shopping summary">
+<div class="summary-card"><div><div class="summary-label">Budget left <span class="summary-icon">↗</span></div><div class="summary-value" id="budget-left">₦0.00</div><div class="summary-note">Available to spend</div></div></div>
+<div class="summary-card"><div><div class="summary-label">Items added <span class="summary-icon">☷</span></div><div class="summary-value" id="items-count">0</div><div class="summary-note">In your shopping list</div></div></div>
+<div class="summary-card"><div><div class="summary-label">List total <span class="summary-icon">₦</span></div><div class="summary-value" id="list-total">₦0.00</div><div class="summary-note">Estimated shopping cost</div></div></div>
+</section>
+<section class="workspace-grid">
+<div class="panel" id="shopping-list"><div class="panel-heading"><div><h2>Your shopping list</h2><p>Add what you need and track the estimated cost.</p></div></div>
+<div class="item-form"><input type="text" id="item" placeholder="Item name (e.g. rice)" aria-label="Shopping item"><input type="number" id="price" min="0" step="any" placeholder="Price (₦)" aria-label="Item price"><button type="button" class="primary-btn" onclick="addItemBtn()">+ Add item</button></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Price</th><th>Action</th></tr></thead><tbody id="cart-body"><tr><td colspan="3"><div class="empty-state"><strong>Your list is waiting</strong>Add your first item above to get started.</div></td></tr></tbody></table></div></div>
+<aside class="panel side-panel"><h3>Budget overview</h3><p>See how your planned spending compares with your limit.</p><div class="progress-track"><span id="budget-progress"></span></div><div class="progress-labels"><span id="spent-label">₦0 spent</span><span id="percent-label">0%</span></div><div class="tip-box"><strong>Smart shopping tip</strong><p>Make your list before heading to the market. It can help you stay focused and avoid unplanned spending.</p></div></aside>
+</section>
+<details class="shopping-guide"><summary>Before you head to the market <span>Open quick checklist</span></summary><div class="guide-content"><p>A small preparation routine can help you stay focused and avoid unplanned purchases.</p><div class="guide-checks"><label><input type="checkbox"> Check what you already have at home</label><label><input type="checkbox"> Set a spending limit</label><label><input type="checkbox"> Review your shopping list</label><label><input type="checkbox"> Leave room for essential price changes</label></div><div class="guide-tip"><strong>Smart shopping tip</strong><p>Compare prices and prioritize essentials before adding extras.</p></div></div></details>
+</main>
+<footer class="site-footer">MarketBudget · Make every market trip count.</footer>
+<script src="script.js"></script>
+<script>
+function updateDashboardSummary(){
+ var total=0; if(Array.isArray(cart)){cart.forEach(function(entry){total+=Number(entry.price)||0;});}
+ var left=Number(budget||0)-total; var fmt=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'});
+ var leftEl=document.getElementById('budget-left'),countEl=document.getElementById('items-count'),totalEl=document.getElementById('list-total');
+ if(leftEl)leftEl.textContent=fmt.format(left);if(countEl)countEl.textContent=Array.isArray(cart)?cart.length:0;if(totalEl)totalEl.textContent=fmt.format(total);
+ var pct=Number(budget)>0?Math.min(100,total/Number(budget)*100):0;var bar=document.getElementById('budget-progress');if(bar)bar.style.width=pct+'%';
+ var spent=document.getElementById('spent-label'),percent=document.getElementById('percent-label');if(spent)spent.textContent=fmt.format(total)+' spent';if(percent)percent.textContent=Math.round(pct)+'%';
+}
+var originalRefresh=refresh;refresh=function(){originalRefresh();updateDashboardSummary();};
+var originalSetBudgetBtn=setBudgetBtn;setBudgetBtn=function(){originalSetBudgetBtn();updateDashboardSummary();};
+var originalAddItemBtn=addItemBtn;addItemBtn=function(){originalAddItemBtn();updateDashboardSummary();};
+</script>
+</body></html>
