@@ -278,3 +278,103 @@ label[for="theme-mocha"] .theme-dot{background:#9a6c4c}
  .shopping-guide summary span{display:none}
 }
 @media(prefers-reduced-motion:reduce){.theme-switcher label,.shopping-guide summary:after{transition:none}}
+
+
+/* Dashboard hero — live HTML content over the existing market photo. */
+.market-hero{
+  min-height:clamp(340px,33.7vw,416px);
+  margin:-14px calc(-1 * clamp(15px,2vw,26px)) 26px;
+  padding:34px clamp(24px,4vw,50px) 42px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:0;
+  border-radius:22px;
+  background-color:#34382f;
+  background-image:
+    linear-gradient(90deg,rgba(11,14,20,.76) 0%,rgba(11,14,20,.58) 43%,rgba(11,14,20,.20) 100%),
+    linear-gradient(0deg,rgba(11,14,20,.24),rgba(11,14,20,.08)),
+    url("assets/market-budget-market-bg.avif");
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  color:#fff;
+}
+.market-hero-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:#fff;
+  font:800 14px Manrope,sans-serif;
+  letter-spacing:-.2px;
+  text-decoration:none;
+}
+.market-hero-brand:hover{color:#fff;opacity:.94}
+.market-hero-mark{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  flex:none;
+  border-radius:12px;
+  background:#fff;
+  color:#5145cd;
+  font:800 20px Manrope,sans-serif;
+  box-shadow:0 5px 18px rgba(0,0,0,.14);
+}
+.market-hero-copy{
+  width:100%;
+  max-width:760px;
+  margin-top:clamp(38px,4.2vw,54px);
+}
+.market-hero-eyebrow{
+  margin:0 0 15px;
+  color:#e9e8f3;
+  font:800 11px/1.4 Inter,'DM Sans',sans-serif;
+  letter-spacing:1.55px;
+  text-transform:uppercase;
+}
+.market-hero h1{
+  margin:0 0 15px;
+  max-width:760px;
+  color:#fff;
+  font:800 clamp(38px,4.35vw,54px)/1.08 Manrope,sans-serif;
+  letter-spacing:-2.25px;
+  text-wrap:balance;
+}
+.market-hero h1 span{display:block}
+.market-hero-description{
+  max-width:590px;
+  margin:0;
+  color:rgba(255,255,255,.9);
+  font:400 14px/1.75 Inter,'DM Sans',sans-serif;
+}
+@media(max-width:900px){
+  .market-hero{min-height:360px;padding:30px 30px 36px;background-position:center}
+  .market-hero-copy{margin-top:42px}
+  .market-hero h1{font-size:clamp(36px,5.2vw,48px);letter-spacing:-1.8px}
+}
+@media(max-width:620px){
+  .market-hero{
+    min-height:410px;
+    padding:25px 20px 30px;
+    border-radius:18px;
+    background-position:56% center;
+    background-image:
+      linear-gradient(90deg,rgba(11,14,20,.78) 0%,rgba(11,14,20,.58) 65%,rgba(11,14,20,.34) 100%),
+      linear-gradient(0deg,rgba(11,14,20,.28),rgba(11,14,20,.12)),
+      url("assets/market-budget-market-bg.avif");
+  }
+  .market-hero-brand{font-size:13px}
+  .market-hero-mark{width:36px;height:36px;border-radius:11px}
+  .market-hero-copy{margin-top:48px;max-width:100%}
+  .market-hero-eyebrow{font-size:10px;letter-spacing:1.3px;margin-bottom:13px}
+  .market-hero h1{font-size:clamp(34px,9.2vw,42px);line-height:1.1;letter-spacing:-1.6px;margin-bottom:14px}
+  .market-hero-description{font-size:13px;line-height:1.75}
+  .market-hero-break{display:none}
+}
+@media(max-width:380px){
+  .market-hero{min-height:430px;padding-inline:17px}
+  .market-hero h1{font-size:33px;letter-spacing:-1.35px}
+}
