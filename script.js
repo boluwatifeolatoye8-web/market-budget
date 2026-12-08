@@ -1,5 +1,13 @@
 let cart = [];
 let budget = 0;
+const nairaFormatter = new Intl.NumberFormat('en-NG', {
+    style: 'currency',
+    currency: 'NGN'
+});
+
+function formatNaira(amount) {
+    return nairaFormatter.format(amount);
+}
 
 window.onload = refresh;
 
@@ -12,7 +20,7 @@ function setBudgetBtn() {
         return; 
     }
     budget = Number(input);
-    displayBudget.innerHTML = `<p>Budget remaining: $${budget.toFixed(2)}</p>`;
+    displayBudget.innerHTML = `<p>Budget remaining: ${formatNaira(budget)}</p>`;
     localStorage.setItem('budget', JSON.stringify(budget));
 }
 
@@ -32,11 +40,11 @@ function addItemBtn() {
         return;
     }
     budget -= price;
-    displayBudget.innerHTML = `<p>Budget remaining: $${budget.toFixed(2)}</p>`;
+    displayBudget.innerHTML = `<p>Budget remaining: ${formatNaira(budget)}</p>`;
     cartBody.innerHTML += `
         <tr>
             <td>${item}</td>
-            <td>$${price.toFixed(2)}</td>
+            <td>${formatNaira(price)}</td>
         </tr>
     `;
     cart.push({ name: item, price: price });
@@ -55,7 +63,7 @@ function refresh() {
 
     if (savedBudget !== null) {
         budget = Number(savedBudget);
-        displayBudget.innerHTML = `<p>Budget remaining: $${budget.toFixed(2)}</p>`;
+        displayBudget.innerHTML = `<p>Budget remaining: ${formatNaira(budget)}</p>`;
     }
     if (savedCart !== null) {
         cart = savedCart;
@@ -64,7 +72,7 @@ function refresh() {
             cartBody.innerHTML += `
                 <tr>
                     <td>${entry.name}</td>
-                    <td>$${entry.price.toFixed(2)}</td>
+                    <td>${formatNaira(entry.price)}</td>
                 </tr>
             `;
         });
