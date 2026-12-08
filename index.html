@@ -1,84 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#14213d">
-    <title>Market Budget</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174f3b"><title>MarketBudget — Your market, planned</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body class="dashboard-page" onload="refresh()">
-    <main class="app">
-        <div class="app-panel">
-            <header class="dashboard-hero">
-                <div class="topline">
-                    <span class="brand-mark" aria-hidden="true">₦</span>
-                    <span>Market Budget</span>
-                </div>
-                <div class="intro">
-                    <p class="hero-eyebrow">A SMARTER WAY TO SHOP</p>
-                    <h1>Make every market trip<br>count.</h1>
-                    <p>Set a spending limit before you head out, add purchases as you shop, and keep your remaining budget in view from start to finish.</p>
-                </div>
-            </header>
-
-            <section class="budget-banner" aria-label="Current budget">
-                <div>
-                    <div class="banner-label">Available for this trip</div>
-                    <div id="display">Set a budget</div>
-                    <p class="budget-note">Your available balance updates as you add each purchase.</p>
-                </div>
-            </section>
-
-            <section class="content-grid" aria-label="Budget and shopping list">
-                <div class="card budget-card">
-                    <div class="card-heading">
-                        <div>
-                            <span class="card-kicker">01 &middot; PLAN AHEAD</span>
-                            <h2>Set a budget for this trip</h2>
-                            <p>Choose a comfortable spending limit before you start shopping. Your balance will adjust as you record items.</p>
-                        </div>
-                    </div>
-                    <label class="field" for="setBudget">
-                        <span>Trip budget (NGN)</span>
-                        <input id="setBudget" type="number" placeholder="e.g. 150000" min="0" inputmode="decimal">
-                    </label>
-                    <button type="button" onclick="setBudgetBtn()">Set my budget</button>
-                </div>
-
-                <div class="card cart-card">
-                    <div class="card-heading">
-                        <div>
-                            <span class="card-kicker">02 &middot; TRACK AS YOU SHOP</span>
-                            <h2>Your shopping list</h2>
-                            <p>Add each item with its price to keep a clear record of what you have bought and what remains in your budget.</p>
-                        </div>
-                    </div>
-                    <label class="field" for="item">
-                        <span>Item name</span>
-                        <input id="item" type="text" placeholder="e.g. Fresh apples">
-                    </label>
-                    <label class="field" for="price">
-                        <span>Item price (NGN)</span>
-                        <input id="price" type="number" placeholder="e.g. 8500" min="0" inputmode="decimal">
-                    </label>
-                    <button type="button" onclick="addItemBtn()">Add to shopping list</button>
-
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Market item</th>
-                                    <th scope="col">Cost</th>
-                                </tr>
-                            </thead>
-                            <tbody id="cart-body"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </main>
-    <script src="script.js"></script>
-</body>
-</html>
+<header class="site-header">
+<a class="brand" href="landing.html" aria-label="MarketBudget home"><span class="brand-mark">₦</span>Market<span>Budget</span></a>
+<nav class="header-links" aria-label="Main navigation"><a href="landing.html">Home</a><a href="#shopping-list">My list</a><a class="header-action" href="sign in.html">Account</a></nav>
+</header>
+<main class="dashboard-wrap">
+<section class="dashboard-heading"><div><span class="eyebrow">Your shopping dashboard</span><h1>Plan smart. Shop better.</h1><p>Keep your market spending clear and your list ready.</p></div><div class="today-pill">✦ Your budget companion</div></section>
+<section class="budget-banner" aria-label="Set your budget"><div class="budget-copy"><small>Shopping budget</small><h2 id="display">₦0.00</h2><p>Set your spending limit before you shop.</p></div><div class="budget-form"><input type="number" id="setBudget" min="0" step="any" placeholder="Enter budget" aria-label="Enter shopping budget"><button type="button" onclick="setBudgetBtn()">Set budget</button></div></section>
+<section class="summary-grid" aria-label="Shopping summary">
+<div class="summary-card"><div><div class="summary-label">Budget left <span class="summary-icon">↗</span></div><div class="summary-value" id="budget-left">₦0.00</div><div class="summary-note">Available to spend</div></div></div>
+<div class="summary-card"><div><div class="summary-label">Items added <span class="summary-icon">☷</span></div><div class="summary-value" id="items-count">0</div><div class="summary-note">In your shopping list</div></div></div>
+<div class="summary-card"><div><div class="summary-label">List total <span class="summary-icon">₦</span></div><div class="summary-value" id="list-total">₦0.00</div><div class="summary-note">Estimated shopping cost</div></div></div>
+</section>
+<section class="workspace-grid">
+<div class="panel" id="shopping-list"><div class="panel-heading"><div><h2>Your shopping list</h2><p>Add what you need and track the estimated cost.</p></div></div>
+<div class="item-form"><input type="text" id="item" placeholder="Item name (e.g. rice)" aria-label="Shopping item"><input type="number" id="price" min="0" step="any" placeholder="Price (₦)" aria-label="Item price"><button type="button" class="primary-btn" onclick="addItemBtn()">+ Add item</button></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Price</th><th>Action</th></tr></thead><tbody id="cart-body"><tr><td colspan="3"><div class="empty-state"><strong>Your list is waiting</strong>Add your first item above to get started.</div></td></tr></tbody></table></div></div>
+<aside class="panel side-panel"><h3>Budget overview</h3><p>See how your planned spending compares with your limit.</p><div class="progress-track"><span id="budget-progress"></span></div><div class="progress-labels"><span id="spent-label">₦0 spent</span><span id="percent-label">0%</span></div><div class="tip-box"><strong>Smart shopping tip</strong><p>Make your list before heading to the market. It can help you stay focused and avoid unplanned spending.</p></div></aside>
+</section>
+</main>
+<footer class="site-footer">MarketBudget · Make every market trip count.</footer>
+<script src="script.js"></script>
+<script>
+function updateDashboardSummary(){
+ var total=0; if(Array.isArray(cart)){cart.forEach(function(entry){total+=Number(entry.price)||0;});}
+ var left=Number(budget||0)-total; var fmt=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'});
+ var leftEl=document.getElementById('budget-left'),countEl=document.getElementById('items-count'),totalEl=document.getElementById('list-total');
+ if(leftEl)leftEl.textContent=fmt.format(left);if(countEl)countEl.textContent=Array.isArray(cart)?cart.length:0;if(totalEl)totalEl.textContent=fmt.format(total);
+ var pct=Number(budget)>0?Math.min(100,total/Number(budget)*100):0;var bar=document.getElementById('budget-progress');if(bar)bar.style.width=pct+'%';
+ var spent=document.getElementById('spent-label'),percent=document.getElementById('percent-label');if(spent)spent.textContent=fmt.format(total)+' spent';if(percent)percent.textContent=Math.round(pct)+'%';
+}
+var originalRefresh=refresh;refresh=function(){originalRefresh();updateDashboardSummary();};
+var originalSetBudgetBtn=setBudgetBtn;setBudgetBtn=function(){originalSetBudgetBtn();updateDashboardSummary();};
+var originalAddItemBtn=addItemBtn;addItemBtn=function(){originalAddItemBtn();updateDashboardSummary();};
+</script>
+</body></html>
