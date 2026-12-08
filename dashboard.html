@@ -16,7 +16,14 @@
 </fieldset>
 </header>
 <main class="dashboard-wrap">
-<section class="market-hero"><div class="dashboard-heading"><div><span class="eyebrow">Your shopping dashboard</span><h1>Plan smart. Shop better.</h1><p>Keep your market spending clear and your list ready.</p></div><div class="today-pill">✦ Your budget companion</div></div></section>
+<section class="market-hero" aria-labelledby="market-hero-title">
+<a class="market-hero-brand" href="index.html" aria-label="Market Budget home"><span class="market-hero-mark">₦</span><span>Market Budget</span></a>
+<div class="market-hero-copy">
+<p class="market-hero-eyebrow">A smarter way to shop</p>
+<h1 id="market-hero-title"><span>Make every market trip</span><span>count.</span></h1>
+<p class="market-hero-description">Set a spending limit before you head out, add purchases as you shop,<br class="market-hero-break"> and keep your remaining budget in view from start to finish.</p>
+</div>
+</section>
 <section class="budget-banner" aria-label="Set your budget"><div class="budget-copy"><small>Shopping budget</small><h2 id="display">₦0.00</h2><p>Set your spending limit before you shop.</p></div><div class="budget-form"><input type="number" id="setBudget" min="0" step="any" placeholder="Enter budget" aria-label="Enter shopping budget"><button type="button" onclick="setBudgetBtn()">Set budget</button></div></section>
 <section class="summary-grid" aria-label="Shopping summary">
 <div class="summary-card"><div><div class="summary-label">Budget left <span class="summary-icon">↗</span></div><div class="summary-value" id="budget-left">₦0.00</div><div class="summary-note">Available to spend</div></div></div>
