@@ -1,43 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174f3b"><title>MarketBudget — Your market, planned</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a3d">
+<title>Create account or sign in — MarketBudget</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="dashboard-page" onload="refresh()">
-<header class="site-header">
-<a class="brand" href="landing.html" aria-label="MarketBudget home"><span class="brand-mark">₦</span>Market<span>Budget</span></a>
-<nav class="header-links" aria-label="Main navigation"><a href="landing.html">Home</a><a href="#shopping-list">My list</a><a class="header-action" href="sign in.html">Account</a></nav>
+<body class="auth-entry">
+<div class="auth-background" aria-hidden="true"></div>
+<main class="auth-shell">
+<header class="auth-topbar">
+<a class="brand auth-brand" href="index.html"><span class="brand-mark">₦</span>Market<span>Budget</span></a>
+<span class="auth-top-note">A smarter way to plan your market trips</span>
 </header>
-<main class="dashboard-wrap">
-<section class="dashboard-heading"><div><span class="eyebrow">Your shopping dashboard</span><h1>Plan smart. Shop better.</h1><p>Keep your market spending clear and your list ready.</p></div><div class="today-pill">✦ Your budget companion</div></section>
-<section class="budget-banner" aria-label="Set your budget"><div class="budget-copy"><small>Shopping budget</small><h2 id="display">₦0.00</h2><p>Set your spending limit before you shop.</p></div><div class="budget-form"><input type="number" id="setBudget" min="0" step="any" placeholder="Enter budget" aria-label="Enter shopping budget"><button type="button" onclick="setBudgetBtn()">Set budget</button></div></section>
-<section class="summary-grid" aria-label="Shopping summary">
-<div class="summary-card"><div><div class="summary-label">Budget left <span class="summary-icon">↗</span></div><div class="summary-value" id="budget-left">₦0.00</div><div class="summary-note">Available to spend</div></div></div>
-<div class="summary-card"><div><div class="summary-label">Items added <span class="summary-icon">☷</span></div><div class="summary-value" id="items-count">0</div><div class="summary-note">In your shopping list</div></div></div>
-<div class="summary-card"><div><div class="summary-label">List total <span class="summary-icon">₦</span></div><div class="summary-value" id="list-total">₦0.00</div><div class="summary-note">Estimated shopping cost</div></div></div>
+<section class="auth-intro">
+<span class="auth-kicker">YOUR MONEY. YOUR PLAN.</span>
+<h1>Make every market trip <span>count.</span></h1>
+<p>Set your budget, organize your list, and shop with confidence.</p>
 </section>
-<section class="workspace-grid">
-<div class="panel" id="shopping-list"><div class="panel-heading"><div><h2>Your shopping list</h2><p>Add what you need and track the estimated cost.</p></div></div>
-<div class="item-form"><input type="text" id="item" placeholder="Item name (e.g. rice)" aria-label="Shopping item"><input type="number" id="price" min="0" step="any" placeholder="Price (₦)" aria-label="Item price"><button type="button" class="primary-btn" onclick="addItemBtn()">+ Add item</button></div>
-<div class="table-wrap"><table><thead><tr><th>Item</th><th>Price</th><th>Action</th></tr></thead><tbody id="cart-body"><tr><td colspan="3"><div class="empty-state"><strong>Your list is waiting</strong>Add your first item above to get started.</div></td></tr></tbody></table></div></div>
-<aside class="panel side-panel"><h3>Budget overview</h3><p>See how your planned spending compares with your limit.</p><div class="progress-track"><span id="budget-progress"></span></div><div class="progress-labels"><span id="spent-label">₦0 spent</span><span id="percent-label">0%</span></div><div class="tip-box"><strong>Smart shopping tip</strong><p>Make your list before heading to the market. It can help you stay focused and avoid unplanned spending.</p></div></aside>
+<section class="auth-stage" id="auth-stage" aria-label="Create an account or sign in">
+<form class="auth-card signup-panel" id="signup-form">
+<div class="auth-card-heading"><span class="auth-step">01 / GET STARTED</span><h2>Create your account</h2><p>Join MarketBudget and plan smarter.</p></div>
+<div class="auth-fields">
+<div class="auth-field"><label for="firstName">First name</label><input id="firstName" type="text" autocomplete="given-name" placeholder="First name" required></div>
+<div class="auth-field"><label for="lastName">Last name</label><input id="lastName" type="text" autocomplete="family-name" placeholder="Last name" required></div>
+<div class="auth-field"><label for="signup-email">Email address</label><input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+<div class="auth-field"><label for="signup-password">Create password</label><div class="password-wrap"><input id="signup-password" type="password" autocomplete="new-password" placeholder="Create a password" required><button class="password-toggle" type="button" data-target="signup-password">Show</button></div></div>
+</div>
+<p id="signup-error" class="error-message" role="alert"></p>
+<button class="auth-submit" type="submit">Create account <span>→</span></button>
+<p class="auth-switch">Already have an account? <button type="button" data-show="signin">Sign in</button></p>
+</form>
+<form class="auth-card signin-panel" id="signin-form">
+<div class="auth-card-heading"><span class="auth-step">02 / WELCOME BACK</span><h2>Sign in</h2><p>Pick up where your shopping plan left off.</p></div>
+<div class="auth-fields">
+<div class="auth-field"><label for="signin-email">Email address</label><input id="signin-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+<div class="auth-field"><label for="signin-password">Password</label><div class="password-wrap"><input id="signin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="password-toggle" type="button" data-target="signin-password">Show</button></div></div>
+</div>
+<p id="signin-error" class="error-message" role="alert"></p>
+<button class="auth-submit" type="submit">Sign in <span>→</span></button>
+<p class="auth-switch">New to MarketBudget? <button type="button" data-show="signup">Create account</button></p>
+</form>
 </section>
+<p class="auth-bottom-note">Thoughtful planning. More confident spending.</p>
 </main>
-<footer class="site-footer">MarketBudget · Make every market trip count.</footer>
-<script src="script.js"></script>
-<script>
-function updateDashboardSummary(){
- var total=0; if(Array.isArray(cart)){cart.forEach(function(entry){total+=Number(entry.price)||0;});}
- var left=Number(budget||0)-total; var fmt=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'});
- var leftEl=document.getElementById('budget-left'),countEl=document.getElementById('items-count'),totalEl=document.getElementById('list-total');
- if(leftEl)leftEl.textContent=fmt.format(left);if(countEl)countEl.textContent=Array.isArray(cart)?cart.length:0;if(totalEl)totalEl.textContent=fmt.format(total);
- var pct=Number(budget)>0?Math.min(100,total/Number(budget)*100):0;var bar=document.getElementById('budget-progress');if(bar)bar.style.width=pct+'%';
- var spent=document.getElementById('spent-label'),percent=document.getElementById('percent-label');if(spent)spent.textContent=fmt.format(total)+' spent';if(percent)percent.textContent=Math.round(pct)+'%';
-}
-var originalRefresh=refresh;refresh=function(){originalRefresh();updateDashboardSummary();};
-var originalSetBudgetBtn=setBudgetBtn;setBudgetBtn=function(){originalSetBudgetBtn();updateDashboardSummary();};
-var originalAddItemBtn=addItemBtn;addItemBtn=function(){originalAddItemBtn();updateDashboardSummary();};
-</script>
-</body></html>
+<script src="auth.js"></script>
+</body>
+</html>
