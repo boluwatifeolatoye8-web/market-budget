@@ -540,3 +540,42 @@ body.auth-entry:has(#theme-dark:checked),body.dashboard-page:has(#theme-dark:che
 .password-toggle .eye-slash{opacity:0;transition:opacity .15s ease}
 .password-toggle.is-visible .eye-slash{opacity:1}
 .password-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+
+/* Premium 3D depth system — CSS only; JavaScript files remain untouched. */
+:root{--mb-depth-shadow:0 22px 55px rgba(15,23,42,.14),0 5px 14px rgba(15,23,42,.08);--mb-depth-shadow-hover:0 32px 70px rgba(15,23,42,.2),0 12px 24px rgba(15,23,42,.1)}
+html{perspective:1800px;perspective-origin:50% 35%}
+.dashboard-page .dashboard-wrap{perspective:1600px;perspective-origin:50% 0}
+.dashboard-page .market-hero,.dashboard-page .summary-card,.dashboard-page .panel,.dashboard-page .shopping-guide,.dashboard-page .budget-banner,.dashboard-page .today-pill,.dashboard-page .feature,.hero-art,.market-card,.float-tag,.feature-icon{
+ transform-style:preserve-3d;backface-visibility:hidden;transition:transform 720ms cubic-bezier(.2,.75,.25,1),box-shadow 720ms cubic-bezier(.2,.75,.25,1),border-color 450ms ease;
+}
+.dashboard-page .summary-card,.dashboard-page .panel,.dashboard-page .shopping-guide,.dashboard-page .budget-banner,.dashboard-page .market-hero,.hero-art{box-shadow:var(--mb-depth-shadow)}
+.dashboard-page .summary-card:hover,.dashboard-page .panel:hover,.dashboard-page .shopping-guide:hover{transform:translateY(-5px) rotateX(1.25deg) rotateY(-.45deg);box-shadow:var(--mb-depth-shadow-hover)}
+.dashboard-page .market-hero:hover,.dashboard-page .budget-banner:hover,.hero-art:hover{transform:translateY(-3px) rotateX(.8deg);box-shadow:var(--mb-depth-shadow-hover)}
+.dashboard-page .today-pill:hover,.dashboard-page .feature:hover{transform:translateY(-3px) translateZ(14px)}
+.market-card{transform:translateZ(35px) rotate(-4deg);box-shadow:0 32px 75px rgba(34,73,48,.24)}
+.hero-art:hover .market-card{transform:translateZ(52px) rotate(-2deg)}
+.float-tag{transform:translateZ(26px)}
+.dashboard-page .primary-btn,.dashboard-page .header-action,.dashboard-page button,.auth-submit,.password-toggle,.theme-switcher label,.item-remove-btn,.reset-budget-btn{
+ transition:transform 420ms cubic-bezier(.2,.75,.25,1),box-shadow 420ms ease,filter 300ms ease;
+}
+.dashboard-page .primary-btn:hover,.dashboard-page .header-action:hover,.dashboard-page button:hover,.auth-submit:hover{transform:translateY(-3px) translateZ(8px);box-shadow:0 12px 26px rgba(37,99,235,.22)}
+.auth-entry .auth-shell{perspective:1800px;perspective-origin:50% 45%}
+.auth-entry .auth-frame{transform-style:preserve-3d;box-shadow:0 35px 90px rgba(2,6,23,.34),0 10px 30px rgba(67,56,202,.12);transition:box-shadow 900ms ease,transform 900ms cubic-bezier(.2,.75,.25,1)}
+.auth-entry .auth-frame:hover{box-shadow:0 42px 100px rgba(2,6,23,.42),0 14px 38px rgba(67,56,202,.2)}
+.auth-entry .auth-card{transform-style:preserve-3d;backface-visibility:hidden;transition:transform 1500ms cubic-bezier(.18,.78,.2,1),opacity 900ms ease,box-shadow 800ms ease}
+.auth-entry .auth-image-overlay{transform-style:preserve-3d;backface-visibility:hidden;transition:transform 1500ms cubic-bezier(.18,.78,.2,1),height 1200ms cubic-bezier(.18,.78,.2,1),background-color 900ms ease!important;will-change:transform}
+.auth-entry .auth-image-overlay .bento-grid{transform:translateZ(18px);transition:transform 1250ms cubic-bezier(.18,.78,.2,1),opacity 800ms ease}
+.auth-entry .auth-image-overlay .bento-grid img{transform:translateZ(8px);transition:transform 1250ms cubic-bezier(.18,.78,.2,1),filter 900ms ease}
+.auth-entry .auth-frame.is-signin .auth-image-overlay .bento-grid{transform:translateX(-7px) translateZ(24px) scale(.985)}
+.auth-entry .auth-frame.is-signin .auth-image-overlay .bento-grid img{transform:translateZ(12px)}
+.auth-entry .auth-field input{transition:transform 450ms ease,border-color 350ms ease,box-shadow 450ms ease,background-color 450ms ease}
+.auth-entry .auth-field input:focus{transform:translateZ(5px)}
+.auth-entry .auth-submit{box-shadow:0 10px 24px rgba(76,29,149,.2),inset 0 1px rgba(255,255,255,.18)}
+@media(max-width:760px){
+ .dashboard-page .summary-card:hover,.dashboard-page .panel:hover,.dashboard-page .shopping-guide:hover,.dashboard-page .market-hero:hover,.dashboard-page .budget-banner:hover,.hero-art:hover{transform:translateY(-2px)}
+ .auth-entry .auth-frame:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .dashboard-page .market-hero,.dashboard-page .summary-card,.dashboard-page .panel,.dashboard-page .shopping-guide,.dashboard-page .budget-banner,.dashboard-page .today-pill,.dashboard-page .feature,.hero-art,.market-card,.float-tag,.feature-icon,.auth-entry .auth-frame,.auth-entry .auth-card,.auth-entry .auth-image-overlay,.auth-entry .auth-image-overlay .bento-grid,.auth-entry .auth-image-overlay .bento-grid img{transition:none!important;transform:none!important}
+}
