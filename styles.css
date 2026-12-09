@@ -395,3 +395,25 @@ label[for="theme-dark"] .theme-dot{background:#141513;border:1px solid #D4FF5E}
 @media(prefers-reduced-motion:reduce){
   .market-hero-brand{transition:none}
 }
+
+
+/* Remove and reset controls */
+.item-remove-btn{
+ display:inline-grid;place-items:center;width:34px;height:34px;
+ border:1px solid var(--line);border-radius:10px;
+ background:var(--mint);color:var(--ink);font-size:15px;cursor:pointer;
+ transition:transform .18s,background .18s,border-color .18s;
+}
+.item-remove-btn:hover{transform:translateY(-1px);background:var(--paper);border-color:var(--red)}
+.item-remove-btn:focus-visible,.reset-budget-btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.budget-form .reset-budget-btn{
+ display:inline-grid;place-items:center;flex:none;width:44px;height:44px;
+ border:1px solid var(--line);border-radius:12px;background:var(--paper);
+ color:var(--green);font-size:24px;font-weight:700;padding:0;cursor:pointer;
+ transition:transform .18s,background .18s;
+}
+.budget-form .reset-budget-btn:hover{transform:rotate(-20deg);background:var(--mint)}
+@media(max-width:600px){
+ .budget-form .reset-budget-btn{width:42px;height:42px}
+ .item-remove-btn{width:32px;height:32px}
+}
