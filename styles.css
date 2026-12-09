@@ -483,3 +483,23 @@ label[for="theme-dark"] .theme-dot{background:#0B1020;border:1px solid #D4FF5E}
  .auth-submit{height:41px;margin-top:10px}
  .auth-switch{margin-top:9px}
 }
+
+
+/* Picsum photo backdrop across authentication and dashboard pages. */
+.auth-entry,.dashboard-page{
+ background-color:var(--cream)!important;
+ background-image:linear-gradient(rgba(243,247,252,.74),rgba(243,247,252,.82)),var(--market-site-background,url("https://picsum.photos/1920/1200?random=marketbudget"))!important;
+ background-position:center!important;background-size:cover!important;background-attachment:fixed!important;background-repeat:no-repeat!important;
+}
+body.auth-entry:has(#theme-dark:checked),body.dashboard-page:has(#theme-dark:checked){
+ background-color:var(--cream)!important;
+ background-image:linear-gradient(rgba(13,14,12,.76),rgba(13,14,12,.84)),var(--market-site-background,url("https://picsum.photos/1920/1200?random=marketbudget"))!important;
+}
+.dashboard-page .site-header{background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px)}
+.dashboard-page .summary-card,.dashboard-page .panel,.dashboard-page .shopping-guide{
+ background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px)
+}
+.auth-entry .auth-frame{background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.auth-entry .auth-card,.auth-entry .auth-image-overlay{
+ background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px)
+}
