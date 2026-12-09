@@ -41,10 +41,10 @@
 <script>
 function updateDashboardSummary(){
  var total=0; if(Array.isArray(cart)){cart.forEach(function(entry){total+=Number(entry.price)||0;});}
- var left=Number(budget||0)-total; var fmt=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'});
+ var left=Number(budget||0); var fmt=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'});
  var leftEl=document.getElementById('budget-left'),countEl=document.getElementById('items-count'),totalEl=document.getElementById('list-total');
  if(leftEl)leftEl.textContent=fmt.format(left);if(countEl)countEl.textContent=Array.isArray(cart)?cart.length:0;if(totalEl)totalEl.textContent=fmt.format(total);
- var pct=Number(budget)>0?Math.min(100,total/Number(budget)*100):0;var bar=document.getElementById('budget-progress');if(bar)bar.style.width=pct+'%';
+ var originalBudget=total+Number(budget||0);var pct=originalBudget>0?Math.min(100,total/originalBudget*100):0;var bar=document.getElementById('budget-progress');if(bar)bar.style.width=pct+'%';
  var spent=document.getElementById('spent-label'),percent=document.getElementById('percent-label');if(spent)spent.textContent=fmt.format(total)+' spent';if(percent)percent.textContent=Math.round(pct)+'%';
 }
 var originalRefresh=refresh;refresh=function(){originalRefresh();updateDashboardSummary();};
