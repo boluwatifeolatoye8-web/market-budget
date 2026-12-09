@@ -579,3 +579,15 @@ html{perspective:1800px;perspective-origin:50% 35%}
 @media(prefers-reduced-motion:reduce){
  .dashboard-page .market-hero,.dashboard-page .summary-card,.dashboard-page .panel,.dashboard-page .shopping-guide,.dashboard-page .budget-banner,.dashboard-page .today-pill,.dashboard-page .feature,.hero-art,.market-card,.float-tag,.feature-icon,.auth-entry .auth-frame,.auth-entry .auth-card,.auth-entry .auth-image-overlay,.auth-entry .auth-image-overlay .bento-grid,.auth-entry .auth-image-overlay .bento-grid img{transition:none!important;transform:none!important}
 }
+
+/* Extend the same premium depth to the public landing page and shared site chrome. */
+.hero,.feature-strip{perspective:1500px;perspective-origin:50% 30%}
+.site-header{transform-style:preserve-3d;box-shadow:0 8px 26px rgba(15,23,42,.045);transition:box-shadow 650ms ease}
+.site-header:hover{box-shadow:0 12px 34px rgba(15,23,42,.075)}
+.hero-art{box-shadow:var(--mb-depth-shadow);transform-style:preserve-3d;transition:transform 750ms cubic-bezier(.2,.75,.25,1),box-shadow 750ms cubic-bezier(.2,.75,.25,1)}
+.hero-art:hover{transform:translateY(-4px) rotateX(1deg);box-shadow:var(--mb-depth-shadow-hover)}
+.feature{transform-style:preserve-3d;transition:transform 650ms cubic-bezier(.2,.75,.25,1),box-shadow 650ms ease}
+.feature:hover{transform:translateY(-4px) translateZ(12px)}
+.feature-icon{transform:translateZ(8px);transition:transform 650ms cubic-bezier(.2,.75,.25,1)}
+.feature:hover .feature-icon{transform:translateZ(20px) rotateY(-5deg)}
+@media(prefers-reduced-motion:reduce){.site-header,.hero-art,.feature,.feature-icon{transition:none!important;transform:none!important}}
