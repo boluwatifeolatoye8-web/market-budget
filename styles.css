@@ -591,3 +591,114 @@ html{perspective:1800px;perspective-origin:50% 35%}
 .feature-icon{transform:translateZ(8px);transition:transform 650ms cubic-bezier(.2,.75,.25,1)}
 .feature:hover .feature-icon{transform:translateZ(20px) rotateY(-5deg)}
 @media(prefers-reduced-motion:reduce){.site-header,.hero-art,.feature,.feature-icon{transition:none!important;transform:none!important}}
+
+
+/* Auth navigation: visible, keyboard-friendly return to the public landing page. */
+.auth-back-link{
+  display:inline-flex;align-items:center;gap:9px;flex:none;
+  padding:10px 13px;border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;background:rgba(255,255,255,.07);
+  color:#eef2ff;font:700 12px/1.2 'DM Sans',sans-serif;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.auth-back-link span:first-child{font-size:20px;line-height:1}
+.auth-back-link:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);transform:translateX(-2px)}
+.auth-back-link:focus-visible{outline:3px solid #D4FF5E;outline-offset:3px}
+.auth-topbar{flex-wrap:wrap}
+@media(max-width:760px){
+ .auth-back-link{padding:8px 10px;font-size:11px;gap:6px}
+ .auth-topbar{flex-wrap:nowrap}
+}
+
+/* Dashboard refinement: clearer hierarchy, polished surfaces, and consistent spacing. */
+.dashboard-page .site-header{
+  position:sticky;top:0;z-index:20;
+  padding:15px clamp(18px,4.5vw,64px);
+  box-shadow:0 8px 26px rgba(15,23,42,.055);
+}
+.dashboard-page .header-links{gap:clamp(12px,2.2vw,26px);font-size:13px}
+.dashboard-page .header-action{padding:11px 17px;border-radius:12px}
+.dashboard-page .dashboard-wrap{max-width:1320px;padding:34px clamp(16px,3vw,38px) 72px}
+.dashboard-page .market-hero{
+  margin-bottom:26px;border-radius:26px;
+  box-shadow:0 24px 58px rgba(2,6,23,.16),inset 0 1px rgba(255,255,255,.12);
+}
+.dashboard-page .budget-banner{
+  border-radius:24px;padding:clamp(23px,3vw,34px);
+  box-shadow:0 18px 42px rgba(15,23,42,.13);
+}
+.dashboard-page .budget-copy small{font-size:11px;letter-spacing:1.25px}
+.dashboard-page .budget-form input{
+  min-width:0;height:46px;border-radius:12px;padding:0 14px;
+  font-weight:600;outline-offset:3px;
+}
+.dashboard-page .budget-form button{min-height:46px;border-radius:12px}
+.dashboard-page .summary-grid{gap:16px;margin-bottom:24px}
+.dashboard-page .summary-card{
+  min-height:142px;border-radius:20px;padding:22px;
+  box-shadow:0 10px 28px rgba(15,23,42,.055);
+}
+.dashboard-page .summary-value{font-variant-numeric:tabular-nums}
+.dashboard-page .workspace-grid{gap:20px;align-items:start}
+.dashboard-page .panel{
+  border-radius:22px;padding:clamp(18px,2.3vw,28px);
+  box-shadow:0 12px 34px rgba(15,23,42,.055);
+}
+.dashboard-page .panel-heading h2{font:800 clamp(20px,2vw,25px)/1.2 Manrope,sans-serif;letter-spacing:-.7px}
+.dashboard-page .panel-heading p{font-size:13px;line-height:1.6}
+.dashboard-page .item-form{gap:11px}
+.dashboard-page .item-form input{
+  min-width:0;min-height:46px;border-radius:12px;padding:0 14px;
+  font-weight:500;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.dashboard-page .item-form input:focus,.dashboard-page .budget-form input:focus{
+  border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 16%,transparent);
+}
+.dashboard-page .item-form .primary-btn{min-height:46px;border-radius:12px}
+.dashboard-page .table-wrap{border:1px solid var(--line);border-radius:15px;overflow:auto}
+.dashboard-page table{border-collapse:separate;border-spacing:0}
+.dashboard-page th{padding:13px 16px;font-size:11px;letter-spacing:.55px;text-transform:uppercase}
+.dashboard-page td{padding:14px 16px;font-size:13px}
+.dashboard-page .side-panel h3{font:800 18px Manrope,sans-serif;letter-spacing:-.4px}
+.dashboard-page .progress-track{height:10px;border-radius:999px;overflow:hidden}
+.dashboard-page .progress-track span{border-radius:999px;transition:width .45s ease}
+.dashboard-page .tip-box{border-radius:15px;padding:17px}
+.dashboard-page .shopping-guide{border-radius:20px;box-shadow:0 10px 28px rgba(15,23,42,.045)}
+.dashboard-page .site-footer{padding:25px 18px;text-align:center;font-size:12px}
+.dashboard-page .reset-budget-btn{box-shadow:none}
+.dashboard-page .budget-form .reset-budget-btn{background:var(--paper);color:var(--green);border-color:var(--line)}
+/* Midnight budget field: dark surface + dark text, never white-on-white. */
+body.dashboard-page:has(#theme-dark:checked) .budget-form input{
+  background:#10182A!important;color:#F3F6FF!important;
+  border-color:#34425f!important;caret-color:#D4FF5E;
+}
+body.dashboard-page:has(#theme-dark:checked) .budget-form input::placeholder{
+  color:#A3AEC5!important;opacity:1;
+}
+body.dashboard-page:has(#theme-dark:checked) .budget-form input:focus{
+  border-color:#D4FF5E!important;box-shadow:0 0 0 4px rgba(212,255,94,.14);
+}
+@media(max-width:900px){
+ .dashboard-page .site-header{position:relative;gap:14px}
+ .dashboard-page .header-links{flex-wrap:wrap}
+ .dashboard-page .dashboard-wrap{padding-top:24px}
+ .dashboard-page .workspace-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .dashboard-page .site-header{padding:14px 16px}
+ .dashboard-page .header-links{width:100%;justify-content:space-between;gap:8px;font-size:12px}
+ .dashboard-page .header-action{padding:9px 12px}
+ .dashboard-page .budget-banner{align-items:flex-start;flex-direction:column;gap:18px;padding:22px}
+ .dashboard-page .budget-form{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ .dashboard-page .budget-form input{width:100%;grid-column:1/-1}
+ .dashboard-page .budget-form button{padding-inline:12px}
+ .dashboard-page .summary-grid{grid-template-columns:1fr;gap:12px}
+ .dashboard-page .summary-card{min-height:unset;padding:18px}
+ .dashboard-page .summary-value{margin-top:8px}
+ .dashboard-page .item-form{grid-template-columns:1fr}
+ .dashboard-page .item-form input,.dashboard-page .item-form .primary-btn{width:100%}
+ .dashboard-page .panel{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-back-link,.dashboard-page .progress-track span,.dashboard-page .item-form input{transition:none}
+}
