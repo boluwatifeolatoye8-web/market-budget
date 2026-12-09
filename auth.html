@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f7fc">
+<title>MarketBudget — Create account or sign in</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-entry">
+<main class="auth-shell">
+  <div class="auth-topbar"><a class="brand auth-brand" href="landing.html" aria-label="MarketBudget home"><span class="brand-mark">₦</span><span>MarketBudget</span></a><fieldset class="theme-switcher" aria-label="Choose light or dark mode"><legend>Appearance</legend>
+<input type="radio" name="mb-theme" id="theme-light" value="light" checked><label for="theme-light"><span class="theme-dot theme-dot-light"></span>Light Blue</label>
+<input type="radio" name="mb-theme" id="theme-dark" value="dark"><label for="theme-dark"><span class="theme-dot theme-dot-dark"></span>Midnight</label>
+</fieldset></div>
+  <section class="auth-frame" id="auth-frame" aria-label="MarketBudget account access">
+    <div class="auth-forms">
+      <form class="auth-card signup-panel" id="signup-form">
+        <div class="auth-card-heading"><span class="auth-step">MARKETBUDGET / 01</span><h1>Create your account<span>.</span></h1><p>Start planning your market spending with confidence.</p></div>
+        <div class="auth-fields">
+          <div class="auth-field"><label for="firstName">First name</label><input id="firstName" type="text" autocomplete="given-name" placeholder="First name" required></div>
+          <div class="auth-field"><label for="lastName">Last name</label><input id="lastName" type="text" autocomplete="family-name" placeholder="Last name" required></div>
+          <div class="auth-field"><label for="signup-email">Email address</label><input id="signup-email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+          <div class="auth-field"><label for="signup-password">Password</label><div class="password-wrap"><input id="signup-password" type="password" autocomplete="new-password" placeholder="Create a password" required><button class="password-toggle" type="button" data-target="signup-password" aria-label="Show password" title="Show password">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></div></div>
+        </div>
+        <p id="signup-error" class="error-message" role="alert"></p>
+        <button class="auth-submit" type="submit">Create account <span>↗</span></button>
+        <p class="auth-switch">Already have an account? <button type="button" data-show="signin">Sign in</button></p>
+      </form>
+      <form class="auth-card signin-panel" id="signin-form">
+        <div class="auth-card-heading"><span class="auth-step">MARKETBUDGET / 02</span><h1>Welcome <span>back.</span></h1><p>Sign in to continue with your shopping plan.</p></div>
+        <div class="auth-fields">
+          <div class="auth-field"><label for="signin-email">Email address</label><input id="signin-email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+          <div class="auth-field"><label for="signin-password">Password</label><div class="password-wrap"><input id="signin-password" type="password" autocomplete="current-password" placeholder="Your password" required><button class="password-toggle" type="button" data-target="signin-password" aria-label="Show password" title="Show password">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></div></div>
+        </div>
+        <p id="signin-error" class="error-message" role="alert"></p>
+        <button class="auth-submit" type="submit">Sign in <span>↗</span></button>
+        <p class="auth-switch">New to MarketBudget? <button type="button" data-show="signup">Create account</button></p>
+      </form>
+    </div>
+    <aside class="auth-image-overlay" id="auth-overlay" aria-label="Switch account form">
+      <div class="overlay-topline"><span class="overlay-mark">MB /</span><span class="overlay-toggle" id="overlay-toggle"><span id="overlay-prompt">Already a member?</span> <button type="button" id="overlay-action">Sign in ↗</button></span></div>
+      <div class="bento-grid" aria-hidden="true">
+        <img data-bento="0" alt="" src="https://picsum.photos/seed/marketbudget-box-one/640/480">
+        <img data-bento="1" alt="" src="https://picsum.photos/seed/marketbudget-box-two/640/480">
+        <img data-bento="2" alt="" src="https://picsum.photos/seed/marketbudget-box-three/640/480">
+        <img data-bento="3" alt="" src="https://picsum.photos/seed/marketbudget-box-four/640/480">
+        <img data-bento="4" alt="" src="https://picsum.photos/seed/marketbudget-box-five/640/480">
+        <img data-bento="5" alt="" src="https://picsum.photos/seed/marketbudget-box-six/640/480">
+      </div>
+      <div class="overlay-copy"><span class="auth-step">PLAN WITH PURPOSE</span><h2 id="overlay-heading">Make room for<br>what matters.</h2><p>Keep your list clear. Keep your budget in view.</p></div>
+    </aside>
+  </section>
+  <footer class="auth-footer"><span>MarketBudget</span><span>Plan thoughtfully. Shop confidently.</span></footer>
+</main>
+<script src="theme.js"></script>
+<script src="market-background.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
