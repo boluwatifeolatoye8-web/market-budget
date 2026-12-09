@@ -503,3 +503,32 @@ body.auth-entry:has(#theme-dark:checked),body.dashboard-page:has(#theme-dark:che
 .auth-entry .auth-card,.auth-entry .auth-image-overlay{
  background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px)
 }
+
+
+/* Smooth, dimensional account-panel motion (CSS only; keeps all existing JS untouched). */
+.auth-image-overlay{
+  transition:transform 950ms cubic-bezier(.22,.78,.18,1),height 760ms cubic-bezier(.22,.61,.36,1),background-color 650ms ease !important;
+  will-change:transform,height;
+  backface-visibility:hidden;
+}
+.auth-image-overlay .bento-grid{
+  transition:transform 850ms cubic-bezier(.22,.78,.18,1),opacity 500ms ease;
+  transform:translateX(0) scale(1);
+}
+.auth-image-overlay .bento-grid img{
+  transition:transform 900ms cubic-bezier(.22,.78,.18,1),filter 650ms ease;
+  backface-visibility:hidden;
+}
+.auth-frame.is-signin .auth-image-overlay .bento-grid{
+  transform:translateX(-7px) scale(.985);
+  opacity:.94;
+}
+.auth-frame.is-signin .auth-image-overlay .bento-grid img{
+  filter:saturate(.92);
+}
+@media (prefers-reduced-motion:reduce){
+  .auth-image-overlay,.auth-image-overlay .bento-grid,.auth-image-overlay .bento-grid img{
+    transition:none !important;
+    transform:none !important;
+  }
+}
