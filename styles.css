@@ -532,3 +532,11 @@ body.auth-entry:has(#theme-dark:checked),body.dashboard-page:has(#theme-dark:che
     transform:none !important;
   }
 }
+
+
+/* Accessible SVG password visibility control */
+.password-toggle{display:grid;place-items:center;width:34px;height:34px;padding:6px!important;border-radius:8px;cursor:pointer}
+.password-toggle svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.password-toggle .eye-slash{opacity:0;transition:opacity .15s ease}
+.password-toggle.is-visible .eye-slash{opacity:1}
+.password-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
