@@ -23,7 +23,9 @@ document.querySelectorAll('.password-toggle').forEach((button) => {
     const input = document.getElementById(button.dataset.target);
     const visible = input.type === 'password';
     input.type = visible ? 'text' : 'password';
-    button.textContent = visible ? 'Hide' : 'Show';
+    button.classList.toggle('is-visible', visible);
+    button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+    button.setAttribute('title', visible ? 'Hide password' : 'Show password');
   });
 });
 // Fresh Picsum seed on each page load rotates the six-photo bento set.
