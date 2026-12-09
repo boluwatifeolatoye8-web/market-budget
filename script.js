@@ -95,6 +95,16 @@ function renderCart() {
 }
 
 function removeItemBtn(index) {
+    let itemToRemove = cart[index];
+
+    if (itemToRemove === undefined) {
+        return;
+    }
+
+    if (!confirm('Remove ' + itemToRemove.name + ' (' + formatNaira(itemToRemove.price) + ') from your shopping list?')) {
+        return;
+    }
+
     let removedItem = cart.splice(index, 1)[0];
 
     if (removedItem === undefined) {
@@ -115,6 +125,10 @@ function removeItemBtn(index) {
 }
 
 function resetBudgetBtn() {
+    if (!confirm('Are you sure you want to reset your budget and clear all shopping items?')) {
+        return;
+    }
+
     budget = 0;
     cart = [];
 
