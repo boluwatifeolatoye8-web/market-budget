@@ -669,14 +669,14 @@ html{perspective:1800px;perspective-origin:50% 35%}
 .dashboard-page .budget-form .reset-budget-btn{background:var(--paper);color:var(--green);border-color:var(--line)}
 /* Midnight budget field: dark surface + dark text, never white-on-white. */
 body.dashboard-page:has(#theme-dark:checked) .budget-form input{
-  background:#10182A!important;color:#F3F6FF!important;
-  border-color:#34425f!important;caret-color:#D4FF5E;
+  background:rgba(255,255,255,.16)!important;color:#111210!important;
+  border-color:rgba(17,18,16,.34)!important;caret-color:#111210;
 }
 body.dashboard-page:has(#theme-dark:checked) .budget-form input::placeholder{
-  color:#A3AEC5!important;opacity:1;
+  color:#45483d!important;opacity:1;
 }
 body.dashboard-page:has(#theme-dark:checked) .budget-form input:focus{
-  border-color:#D4FF5E!important;box-shadow:0 0 0 4px rgba(212,255,94,.14);
+  border-color:#111210!important;box-shadow:0 0 0 4px rgba(17,18,16,.12);
 }
 @media(max-width:900px){
  .dashboard-page .site-header{position:relative;gap:14px}
